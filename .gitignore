@@ -9,3 +9,6 @@ data/
 *.aux
 *.gz
 *.toc
+*.pdf
+*.out
+*.blg
