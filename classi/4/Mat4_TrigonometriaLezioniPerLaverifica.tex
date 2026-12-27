@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[provide=*,main=italian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=1.8cm,bottom=1.9cm,left=2cm,right=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\setlist{itemsep=3pt,topsep=3pt}
+
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\tg}{\operatorname{tg}}
+
+\definecolor{regola}{HTML}{DDEBF7}
+\definecolor{esempio}{HTML}{F4F4F4}
+\definecolor{attenz}{HTML}{FCE4E4}
+\definecolor{extra}{HTML}{FFF2CC}
+
+\newtcolorbox{regola}[1]{colback=regola,colframe=blue!45!black,title={#1},fonttitle=\bfseries\small,boxrule=0.6pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,breakable}
+\newtcolorbox{esempio}[1]{colback=esempio,colframe=black!55,title={#1},fonttitle=\bfseries\small,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,breakable}
+\newtcolorbox{attenzione}{colback=attenz,colframe=red!60!black,title={Attenzione},fonttitle=\bfseries\small,boxrule=0.6pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,breakable}
+\newtcolorbox{inpiu}[1]{colback=extra,colframe=orange!70!black,title={#1},fonttitle=\bfseries\small,boxrule=0.6pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,breakable}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\lfoot{\footnotesize Scheda di lezione -- Matematica 4Cs -- Problemi di goniometria e trigonometria}
+\rfoot{\footnotesize Pagina \thepage\ di \pageref{LastPage}}
+
+\newcommand{\es}[2]{\textbf{#1}\ \textit{(#2)}}
+
+\begin{document}
+
+\begin{center}
+{\large Liceo Scientifico ``Galileo Galilei'' -- San Don\`a di Piave}\\[3pt]
+{\Large\textbf{Scheda di lezione: dal problema geometrico alla funzione}}\\[2pt]
+{\large Classe 4\textsuperscript{a}Cs -- Goniometria e trigonometria: preparazione alla verifica}
+\end{center}
+
+\vspace{-4pt}
+\noindent\textbf{Destinatari e prerequisiti.} Studenti che conoscono gi\`a la goniometria (formule di duplicazione, angolo aggiunto, equazioni e disequazioni lineari) il sistema misto retta--circonferenza (scheda ``Il sistema misto goniometrico di primo e secondo grado'', gi\`a svolta) e i teoremi della trigonometria (triangoli rettangoli, seni, coseno, corda). Il percorso mette insieme queste conoscenze nei tre tipi di quesito della verifica modello: \textbf{(1)} problema geometrico con una funzione $f(x)$ da studiare; \textbf{(2)} triangolo con dati goniometrici e perimetro; \textbf{(3)} dimostrazione su triangolo equilatero e circonferenza. \emph{Assunzione di progetto:} 5 lezioni da 60 minuti; se hai meno tempo, vedi le indicazioni in fondo alla sezione~3.
+
+%==========================================================
+\section*{1. Risultati di apprendimento attesi (da cui parte tutto)}
+
+\begin{regola}{Al termine del percorso lo studente sa\dots}
+\begin{enumerate}[label=\textbf{O\arabic*}.,leftmargin=2.2em,itemsep=1pt]
+\item \textbf{Modellizzare:} scegliere l'incognita $x$ (un angolo), scrivere le \emph{limitazioni} e ricavare $f(x)$ con i teoremi di trigonometria (coseno e seni) a partire da una figura.
+\item \textbf{Trasformare:} riscrivere $f(x)$ nella forma $A\sen(2x+\varphi)+B$ (duplicazione e angolo aggiunto) e disegnarne il grafico su un periodo, evidenziando massimi, minimi e traslazione, e il \emph{tratto relativo al problema}.
+\item \textbf{Interpretare:} risolvere $f(x)\ge k$ e discutere il numero di soluzioni di $f(x)=k$ al variare di $k$ con \textbf{due letture dello stesso problema}: le rette orizzontali sul grafico di $f$ e il \textbf{sistema misto goniometrico di primo e secondo grado} (retta e circonferenza goniometrica, con $X=\cos2x$, $Y=\sen2x$), badando agli estremi inclusi o esclusi.
+\item \textbf{Risolvere triangoli:} da un lato e dati goniometrici (angolo noto, seno di un altro angolo) ricavare gli altri elementi e il perimetro.
+\item \textbf{Dimostrare:} provare relazioni tra distanze di un punto dai vertici di un triangolo equilatero (o quadrato) inscritto, con il teorema di Tolomeo o con la trigonometria.
+\end{enumerate}
+\textbf{Competenze:} usare il linguaggio simbolico per modellizzare una situazione; scegliere e collegare strumenti diversi (geometria, goniometria, grafici); argomentare e giustificare i passaggi.
+\end{regola}
+
+%==========================================================
+\section*{2. Evidenze di valutazione}
+
+\begin{tabular}{@{}p{0.2\textwidth}p{0.45\textwidth}p{0.28\textwidth}@{}}
+\hline
+\textbf{Evidenza} & \textbf{Che cosa osservo} & \textbf{Obiettivi}\\\hline
+Biglietto d'uscita (5 min, fine lezione) & Un solo quesito mirato per lezione, corretto subito a campione & O1--O5, uno per lezione\\[2pt]
+Esercizi a coppie con \emph{check-list} (par.~4) & Se gli studenti scrivono le limitazioni, il teorema usato e la verifica; se leggono la discussione di $k$ con entrambi i metodi & O1, O3\\[2pt]
+\textbf{Simulazione finale} (60 min, individuale) & P3 (punti a--d) + T2 + D1, con la griglia sotto & O1--O5\\\hline
+\end{tabular}
+
+\medskip
+\textbf{Descrittori della simulazione} (suggeriti, da adattare alla tua griglia):\par\smallskip
+\noindent\begin{tabular}{@{}p{0.2\textwidth}p{0.23\textwidth}p{0.23\textwidth}p{0.23\textwidth}@{}}
+\hline
+\textbf{Criterio} & \textbf{Base} & \textbf{Intermedio} & \textbf{Avanzato}\\\hline
+Modello $f(x)$ & Figura e angoli corretti, limitazioni mancanti & Teorema giusto, qualche errore di calcolo & $f(x)$ corretta con limitazioni motivate\\[2pt]
+Forma armonica e grafico & Forma armonica con errori di fase, grafico approssimato & Forma corretta, grafico con punti notevoli & Forma corretta, grafico completo e tratto del problema\\[2pt]
+Discussione di $k$ (grafico o sistema misto) & Legge solo i valori estremi & Conta le soluzioni ma sbaglia gli estremi o l'arco ($2x$ invece di $x$) & Discussione completa con estremi inclusi/esclusi e retta tangente\\[2pt]
+Trigonometria / dimostrazione & Applica un teorema senza completare & Completa con qualche lacuna & Dimostrazione ordinata e giustificata\\\hline
+\end{tabular}
+
+%==========================================================
+\section*{3. Sequenza delle lezioni (5 $\times$ 60 minuti)}
+
+\begin{longtable}{@{}p{0.07\textwidth}p{0.9\textwidth}@{}}
+\hline
+\textbf{L1} & \textbf{Riscaldamento goniometrico: forma armonica} \\
+60' & \textit{Obiettivo: O2 (parte algebrica).} \newline
+10' \emph{Quiz flash} a risposta breve (valori notevoli, duplicazione, $\cos^2x=\frac{1+\cos2x}2$). \newline
+20' \emph{Docente alla lavagna:} R1 passo passo (da $2\sen^2x+2\sqrt3\sen x\cos x$ a $1+2\sen(2x-\frac\pi6)$), con il grafico su un periodo. \newline
+20' \emph{A coppie:} R2 e R3; scambio e controllo reciproco con la soluzione tabulata. \newline
+10' \emph{Biglietto d'uscita:} R4. \\\hline
+\textbf{L2} & \textbf{Dal problema alla funzione} \\
+60' & \textit{Obiettivo: O1.} \newline
+10' Correzione del biglietto; richiamo del teorema del coseno e dell'angolo $150^\circ=90^\circ+60^\circ$. \newline
+30' \emph{Guidato:} P1, punto a. Il docente chiede alla classe: ``Dove sta l'angolo $x$? Chi sono $AC$ e $BC$? Quanto vale $\angle ACD$?'' Gli studenti costruiscono la figura sul quaderno e scrivono le \emph{limitazioni}. \newline
+15' \emph{Individuale:} P3, punto a (stessa struttura, equilatero sull'ipotenusa). \newline
+5' \emph{Biglietto d'uscita:} scrivi $\angle CAD$ nel P3 e dimmi perch\'e. \\\hline
+\textbf{L3} & \textbf{Grafico, disuguaglianze e discussione} \\
+60' & \textit{Obiettivi: O2, O3.} \newline
+10' Verifica di P3 a) e correzione. \newline
+15' \emph{Guidato:} P1, punti b, c (forma armonica $\to$ grafico $\to$ disequazione). Attenzione al \emph{tratto del problema}. \newline
+15' \emph{Guidato:} P1, punto d con \textbf{due metodi}: (i) rette orizzontali $y=k$ sul grafico; (ii) sistema misto: $X=\cos2x$, $Y=\sen2x$, retta e semicirconferenza. Il docente fa confrontare i risultati (stessi valori critici: tangenza e passaggio per gli estremi). \newline
+25' \emph{A coppie:} P2, punti a--d: il punto d con il metodo \emph{non} usato in P1. \newline
+5' \emph{Biglietto d'uscita:} sono date le rette $\frac{\sqrt3}2Y-\frac12X=m$ e la semicirconferenza $Y>0$: per quali $m$ ci sono due intersezioni? \\\hline
+\textbf{L4} & \textbf{Trigonometria: triangoli e perimetro} \\
+60' & \textit{Obiettivo: O4.} \newline
+10' Correzione di P2 (a campione). \newline
+20' \emph{Guidato:} T1 (angolo noto + $\sen B$; $\cos B$ da $\sen^2+\cos^2=1$, $\sen\hat C=\sen(\hat A+\hat B)$, teorema dei seni con $2R$). \newline
+20' \emph{A coppie:} T2 e T3. \newline
+10' \emph{Biglietto d'uscita:} perch\'e nel testo c'\`e scritto ``acutangolo''? (scelta del segno di $\cos B$). \\\hline
+\textbf{L5} & \textbf{Dimostrazioni e simulazione} \\
+60' & \textit{Obiettivo: O5 + prova di verifica del percorso.} \newline
+5' Correzione T2, T3. \newline
+25' \emph{Guidato:} D1 con Tolomeo, poi il metodo trigonometrico (prostaferesi); chiedere: ``Cosa cambia se $P$ \`e su un altro arco?'' \newline
+30' \emph{Simulazione} individuale (P3 a--d + T2 + D1): se il tempo non basta, la simulazione si svolge nell'ora successiva. \\\hline
+\end{longtable}
+
+\begin{inpiu}{Se hai meno tempo}
+Con \textbf{3 lezioni} unisci L1 e L2 (R1, R3 e P1 a), poi L3 come \`e, poi L4 e L5 in un'unica lezione con T1 e D1 guidati e T2, D2 a casa. Gli esercizi P2, P3, T3, D3 diventano allenamento domestico.
+\end{inpiu}
+
+\textbf{Materiali.} Lavagna e fogli quadrettati (per i grafici); GeoGebra facoltativo per \emph{far scorrere} $x$ e vedere il triangolo, la figura costruita e il grafico di $f(x)$ insieme; formulario di goniometria; il file con le soluzioni (documento separato, da consegnare solo dopo il lavoro a coppie).
+
+%==========================================================
+\section*{4. Check-list del problema geometrico (tipo ``Es.~1'')}
+
+\begin{regola}{Prima di scrivere formule}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{Figura e incognita:} disegna triangolo e figura costruita; segna $x$ e le lunghezze in funzione di $a$ e di $x$ (es. $AC=a\cos x$, $BC=a\sen x$).
+\item \textbf{Limitazioni:} per $x$ angolo acuto di un triangolo rettangolo $0<x<\frac\pi2$ (estremi esclusi: il triangolo degenera).
+\item \textbf{Angolo giusto:} un triangolo costruito \emph{esternamente} aggiunge i suoi $60^\circ$ all'angolo gi\`a presente. Scrivilo sulla figura ($90^\circ+60^\circ=150^\circ$).
+\item \textbf{Teorema:} scrivi il teorema del coseno nel triangolo che contiene il segmento cercato; sviluppa e \textbf{semplifica $a^2$}.
+\item \textbf{Forma armonica:} duplicazione ($\sen^2x$, $\cos^2x$, $\sen x\cos x$) e angolo aggiunto $R=\sqrt{A^2+B^2}$.
+\item \textbf{Grafico:} su un \emph{periodo} completo; poi evidenzia il tratto con le limitazioni (estremi con pallino vuoto se esclusi).
+\item \textbf{Discussione:} sposta una retta orizzontale $y=k$ sul grafico e conta le intersezioni \emph{solo} nel tratto del problema; oppure usa il sistema misto del riquadro seguente. Controlla che i due metodi diano gli stessi valori critici.
+\end{enumerate}
+\end{regola}
+
+\begin{regola}{Discussione di $f(x)=k$ con il sistema misto (interpretazione grafica)}
+Dopo la duplicazione si ha $f(x)=C+\alpha\sen2x+\beta\cos2x$, quindi $f(x)=k$ equivale a $\alpha\sen2x+\beta\cos2x=k-C$. Ponendo $X=\cos2x$ e $Y=\sen2x$:
+\[
+\begin{cases}\beta X+\alpha Y=k-C &\text{retta (al variare di $k$: fascio di rette parallele)}\\[2pt] X^2+Y^2=1 &\text{circonferenza goniometrica}\end{cases}
+\]
+\textbf{Attenzione all'angolo:} la variabile \`e $2x$, non $x$. Se $0<x<\frac\pi2$ allora $0<2x<\pi$: il punto $(X;Y)$ descrive la \textbf{semicirconferenza} $Y>0$, con gli estremi $(1;0)$ e $(-1;0)$ \emph{esclusi}. Le soluzioni sono le intersezioni della retta con \emph{questo arco}; ogni punto d\`a $2x$ e quindi $x$.\\
+\textbf{Valori critici:} (i) retta \textbf{tangente} (distanza dall'origine $=1$); (ii) retta che passa per un \textbf{estremo} dell'arco: l'estremo \`e escluso, quindi va contata solo l'altra intersezione (se sta sull'arco).
+\end{regola}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\coordinate (C) at (0,0);
+\coordinate (A) at (3.277,0);
+\coordinate (B) at (0,2.294);
+\coordinate (D) at (-1.987,1.147);
+\draw[thick] (A)--(C)--(B)--cycle;
+\draw[thick,blue!60!black] (B)--(D)--(C);
+\draw (0.28,0)--(0.28,0.28)--(0,0.28);
+\node[below left] at (C) {$C$};
+\node[below right] at (A) {$A$};
+\node[above] at (B) {$B$};
+\node[left] at (D) {$D$};
+\draw (2.55,0) arc (180:150:0.7); \node at (2.3,0.17) {\footnotesize $x$};
+\draw (0,0.45) arc (90:150:0.45); \node at (-0.45,0.65) {\footnotesize $60^\circ$};
+\node at (1.9,1.5) {$a$};
+\draw[<->,gray] (-0.15,-0.4)--(3.45,-0.4) node[midway,below] {\footnotesize $AC=a\cos x$};
+\end{tikzpicture}
+
+\small\emph{Figura -- Problema P1: $ABC$ rettangolo in $C$, $\hat{BAC}=x$, triangolo equilatero $BCD$ costruito esternamente su $BC$.}
+\end{center}
+
+%==========================================================
+\clearpage
+\section*{5. Eserciziario}
+
+\subsection*{Parte A -- Riscaldamento goniometrico (O2)}
+\begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=2.2em,itemsep=4pt]
+\item Riscrivi $y=2\sen^2x+2\sqrt3\sen x\cos x$ nella forma $y=A\sen(2x+\varphi)+B$ con $A>0$; indica periodo e immagine; disegna il grafico in $[0;\pi]$ mettendo in evidenza massimo, minimo e traslazione.
+\item Come R1 per $y=\sqrt3\sen^2x+3\sen x\cos x$.
+\item Riscrivi $y=\cos^2x-\sqrt3\sen x\cos x$ nella forma $y=A\sen(2x+\varphi)+B$ con $A>0$ e risolvi $y\ge1$.
+\item \emph{(biglietto d'uscita)} Scrivi $f(x)=\sen x+\sqrt3\cos x$ nella forma $R\sen(x+\varphi)$ e risolvi $f(x)\ge\sqrt3$.
+\end{enumerate}
+
+\subsection*{Parte B -- Problemi geometrici con una funzione (O1, O2, O3)}
+
+In tutti e tre i problemi $ABC$ \`e un triangolo rettangolo in $C$ di ipotenusa $AB=a$ e si pone $\hat{BAC}=x$.
+
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em,itemsep=6pt]
+\item \emph{(guidato)} Esternamente al triangolo costruisci il triangolo equilatero $BCD$ sul cateto $BC$.
+ \begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.8em,itemsep=2pt]
+ \item Dopo aver stabilito le limitazioni, determina l'espressione analitica di $f(x)=\dfrac{\overline{AD}^2+\overline{BC}^2}{\overline{AB}^2}$. \hfill\textit{(2 punti)}
+ \item Riscrivi $f$ nella forma $A\sen(2x+\varphi)+B$ e traccia il grafico in un intervallo di ampiezza uguale al periodo, con massimi, minimi e traslazione; evidenzia il tratto relativo al problema. \hfill\textit{(2 punti)}
+ \item Ricava i valori di $x$ per cui $f(x)\ge2$. \hfill\textit{(1 punto)}
+ \item Discuti, al variare di $k$, il numero di soluzioni dell'equazione $f(x)=k$. \hfill\textit{(1 punto)}
+ \end{enumerate}
+\item Esternamente costruisci il triangolo equilatero $ACD$ sul cateto $AC$.
+ \begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.8em,itemsep=2pt]
+ \item Stabilisci le limitazioni ed esprimi $f(x)=\dfrac{\overline{BD}^2-\overline{BC}^2}{\overline{AB}^2}$.
+ \item Scrivi $f$ in forma armonica e disegna il grafico in un periodo, evidenziando il tratto del problema.
+ \item Determina $x$ in modo che sia $f(x)\ge1$.
+ \item Discuti il numero delle soluzioni di $f(x)=k$.
+ \end{enumerate}
+\item Esternamente costruisci il triangolo equilatero $ABD$ sull'ipotenusa $AB$ (dalla parte opposta a $C$).
+ \begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.8em,itemsep=2pt]
+ \item Esprimi $f(x)=\dfrac{\overline{CD}^2}{\overline{AB}^2}$ (suggerimento: $\angle CAD=x+60^\circ$ e $AD=a$) e indica le limitazioni.
+ \item Scrivi $f$ in forma armonica, indica periodo, immagine e disegna il grafico in un periodo.
+ \item Per quale $x$ la distanza $CD$ \`e massima? Quanto vale $CD$?
+ \item Risolvi $f(x)\ge\frac74$.
+ \item Discuti il numero delle soluzioni di $f(x)=k$.
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{Parte C -- Triangoli e perimetro (O4)}
+\begin{enumerate}[label=\textbf{T\arabic*.},leftmargin=2.2em,itemsep=4pt]
+\item Determina il perimetro e l'area del triangolo acutangolo $ABC$ in cui $\hat A=60^\circ$, $\sen\hat B=\frac35$ e $AB=(4\sqrt3+3)\,a$.
+\item Determina il perimetro e l'area del triangolo acutangolo $ABC$ in cui $\hat A=45^\circ$, $\sen\hat B=\frac{12}{13}$ e $AB=17\sqrt2\,a$.
+\item Nel triangolo $ABC$ si ha $AB=5a$, $AC=8a$ e $\hat A=60^\circ$. Determina il perimetro, il raggio della circonferenza circoscritta e $\cos\hat B$. Il triangolo \`e acutangolo?
+\end{enumerate}
+
+\subsection*{Parte D -- Dimostrazioni su triangolo equilatero e circonferenza (O5)}
+\begin{enumerate}[label=\textbf{D\arabic*.},leftmargin=2.2em,itemsep=4pt]
+\item Verifica che, comunque si scelga un punto $P$ sulla circonferenza circoscritta a un triangolo equilatero $ABC$, la distanza di $P$ dal pi\`u distante dei vertici \`e uguale alla somma delle distanze di $P$ dagli altri due. \emph{(Suggerimento: studia $P$ sull'arco $BC$ che non contiene $A$, con il teorema di Tolomeo; poi ripeti in modo trigonometrico ponendo $\angle PBC=\alpha$ e usando il raggio $R$. Gli altri archi si trattano per simmetria.)}
+\item Dimostra che, per ogni punto $P$ della circonferenza circoscritta a un triangolo equilatero $ABC$ di lato $\ell$, la somma $PA^2+PB^2+PC^2$ \`e costante e vale $2\ell^2$. \emph{(Suggerimento: coordinate polari $P(R\cos\theta;R\sen\theta)$.)}
+\item Sia $ABCD$ un quadrato inscritto in una circonferenza e $P$ un punto dell'arco $AB$ che non contiene $C$ e $D$. Dimostra che $PC=PA+\sqrt2\,PB$.
+\end{enumerate}
+
+\end{document}

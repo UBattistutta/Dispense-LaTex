@@ -10,5 +10,5 @@ data/
 *.gz
 *.toc
 *.pdf
-*.out
+*.out 
 *.blg

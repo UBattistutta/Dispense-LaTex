@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[provide=*,main=italian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=1.8cm,bottom=1.9cm,left=2cm,right=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\setlist{itemsep=3pt,topsep=3pt}
+
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\tg}{\operatorname{tg}}
+
+\newtcolorbox{ris}{colback=blue!5,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt,breakable}
+\newcommand{\sol}[1]{\medskip\noindent\textbf{#1}\par}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\lfoot{\footnotesize Soluzioni -- Scheda di lezione 4Cs -- Problemi di goniometria e trigonometria}
+\rfoot{\footnotesize Pagina \thepage\ di \pageref{LastPage}}
+
+% grafico: #1 funzione in \t (radianti, uso deg(\t)), #2 ymin, #3 ymax, #4 tacche y (val/etichetta), #5 estremo destro dominio del problema (in radianti, numero)
+\newcommand{\grafico}[5]{%
+\begin{tikzpicture}[x=2.0cm,y=1.25cm,>=stealth,font=\footnotesize]
+\foreach \k/\l in {1/{\frac{\pi}{6}},2/{\frac{\pi}{3}},3/{\frac{\pi}{2}},4/{\frac{2\pi}{3}},5/{\frac{5\pi}{6}},6/{\pi}}{
+ \draw[gray!35] ({\k*pi/6},{#2})--({\k*pi/6},{#3});
+ \draw ({\k*pi/6},-0.05)--({\k*pi/6},0.05);
+ \node[below,fill=white,inner sep=1pt] at ({\k*pi/6},{0}) {$\l$};
+}
+\foreach \v/\l in {#4}{
+ \draw[gray!35] (0,{\v})--({pi+0.2},{\v});
+ \node[left,fill=white,inner sep=1pt] at (0,{\v}) {$\l$};
+}
+\draw[->] (-0.2,0)--({pi+0.35},0) node[right]{$x$};
+\draw[->] (0,{#2-0.2})--(0,{#3+0.3}) node[above]{$y$};
+\draw[gray,dashed,domain=0:pi,samples=120,smooth,variable=\t] plot ({\t},{#1});
+\draw[blue!70!black,very thick,domain=0:#5,samples=80,smooth,variable=\t] plot ({\t},{#1});
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{center}
+{\large Liceo Scientifico ``Galileo Galilei'' -- San Don\`a di Piave}\\[3pt]
+{\Large\textbf{Soluzioni della scheda di lezione}}\\[2pt]
+{\large Classe 4\textsuperscript{a}Cs -- Problemi di goniometria e trigonometria}
+\end{center}
+
+\noindent\emph{Nei grafici la linea tratteggiata \`e la sinusoide completa su un periodo; la linea blu \`e il tratto relativo al problema.}
+
+%==========================================================
+\section*{Parte A -- Riscaldamento goniometrico}
+
+\sol{R1.}
+$y=2\sen^2x+2\sqrt3\sen x\cos x=1-\cos2x+\sqrt3\sen2x=1+(\sqrt3\sen2x-\cos2x)$.\\
+Angolo aggiunto: $R=\sqrt{3+1}=2$, $\cos\varphi=\frac{\sqrt3}{2}$, $\sen\varphi=-\frac12\Rightarrow\varphi=-\frac\pi6$.
+\begin{ris}
+$y=2\sen\!\left(2x-\frac\pi6\right)+1$, \quad periodo $\pi$, \quad immagine $[-1;3]$.
+\end{ris}
+Massimo $3$ in $x=\frac\pi3$, minimo $-1$ in $x=\frac{5\pi}6$; zeri nel periodo: $x=0$, $x=\frac\pi2$, $x=\pi$. Traslazione: $\frac\pi{12}$ a destra, $1$ in alto; ampiezza $2$.
+
+\begin{center}
+\grafico{1+2*sin(2*deg(\t)-30)}{-1}{3}{-1/{-1},1/1,2/2,3/3}{pi}
+\end{center}
+
+\sol{R2.}
+$y=\sqrt3\,\frac{1-\cos2x}2+\frac32\sen2x=\frac{\sqrt3}2+\left(\frac32\sen2x-\frac{\sqrt3}2\cos2x\right)$; $R=\sqrt{\frac94+\frac34}=\sqrt3$, $\cos\varphi=\frac{3/2}{\sqrt3}=\frac{\sqrt3}2$, $\sen\varphi=-\frac12$, $\varphi=-\frac\pi6$.
+\begin{ris}
+$y=\sqrt3\sen\!\left(2x-\frac\pi6\right)+\frac{\sqrt3}2$, \quad periodo $\pi$, \quad immagine $\left[-\frac{\sqrt3}2;\frac{3\sqrt3}2\right]$; \quad massimo in $x=\frac\pi3$, minimo in $x=\frac{5\pi}6$.
+\end{ris}
+
+\sol{R3.}
+$y=\frac{1+\cos2x}2-\frac{\sqrt3}2\sen2x=\frac12+\left(\frac12\cos2x-\frac{\sqrt3}2\sen2x\right)=\frac12+\cos\!\left(2x+\frac\pi3\right)$. Con $\cos t=\sen\!\left(t+\frac\pi2\right)$:
+\begin{ris}
+$y=\sen\!\left(2x+\frac{5\pi}6\right)+\frac12$.
+\end{ris}
+$y\ge1\Leftrightarrow\sen\!\left(2x+\frac{5\pi}6\right)\ge\frac12\Leftrightarrow\frac\pi6+2k\pi\le2x+\frac{5\pi}6\le\frac{5\pi}6+2k\pi\Leftrightarrow-\frac{2\pi}3+2k\pi\le2x\le2k\pi$.
+\begin{ris}
+$S=\left[-\frac\pi3+k\pi;\ k\pi\right]$, $k\in\mathbb{Z}$. \quad (Verifica con $x=-\frac\pi6$: $y=\frac34+\frac34=\frac32\ge1$.)
+\end{ris}
+
+\sol{R4.}
+$\sen x+\sqrt3\cos x=2\sen\!\left(x+\frac\pi3\right)$ ($R=2$, $\cos\varphi=\frac12$, $\sen\varphi=\frac{\sqrt3}2$). $2\sen\!\left(x+\frac\pi3\right)\ge\sqrt3\Leftrightarrow\sen\!\left(x+\frac\pi3\right)\ge\frac{\sqrt3}2\Leftrightarrow\frac\pi3\le x+\frac\pi3\le\frac{2\pi}3$.
+\begin{ris}
+$S=\left[2k\pi;\ \frac\pi3+2k\pi\right]$, $k\in\mathbb{Z}$.
+\end{ris}
+
+%==========================================================
+\section*{Parte B -- Problemi geometrici}
+
+Notazione: $C$ \`e l'angolo retto, $AC=a\cos x$, $BC=a\sen x$, limitazioni $0<x<\frac\pi2$.
+
+\sol{P1 (equilatero $BCD$ su $BC$).}
+\textbf{a)} $CD=BC=a\sen x$; $\angle ACD=90^\circ+60^\circ=150^\circ$ (triangolo esterno). Teorema del coseno in $ACD$:
+\[
+AD^2=a^2\cos^2x+a^2\sen^2x-2a^2\cos x\sen x\cos150^\circ=a^2\left(1+\sqrt3\sen x\cos x\right).
+\]
+\begin{ris}
+$f(x)=\dfrac{AD^2+BC^2}{AB^2}=1+\sqrt3\sen x\cos x+\sen^2x$, \quad $0<x<\frac\pi2$.
+\end{ris}
+\textbf{b)} $f=1+\frac{\sqrt3}2\sen2x+\frac{1-\cos2x}2=\frac32+\left(\frac{\sqrt3}2\sen2x-\frac12\cos2x\right)$; $R=1$, $\varphi=-\frac\pi6$.
+\begin{ris}
+$f(x)=\sen\!\left(2x-\frac\pi6\right)+\frac32$, periodo $\pi$.
+\end{ris}
+Sinusoide di ampiezza $1$, traslata di $\frac\pi{12}$ a destra e di $\frac32$ in alto. Massimo $\frac52$ in $x=\frac\pi3$ (interno al dominio); minimo $\frac12$ in $x=\frac{5\pi}6$ (fuori dal dominio del problema). Valori agli estremi del problema: $f(0)=1$ (escluso), $f\!\left(\frac\pi2\right)=2$ (escluso).
+
+\begin{center}
+\grafico{1.5+sin(2*deg(\t)-30)}{0}{2.5}{0.5/{\frac12},1/1,1.5/{\frac32},2/2,2.5/{\frac52}}{pi/2}
+\end{center}
+\textbf{c)} $f\ge2\Leftrightarrow\sen\!\left(2x-\frac\pi6\right)\ge\frac12\Leftrightarrow\frac\pi6\le2x-\frac\pi6\le\frac{5\pi}6\Leftrightarrow\frac\pi6\le x\le\frac\pi2$; con $x<\frac\pi2$:
+\begin{ris}
+$\dfrac\pi6\le x<\dfrac\pi2$.
+\end{ris}
+\textbf{d)} Sul tratto del problema $f$ cresce da $1$ (escluso) a $\frac52$ (in $x=\frac\pi3$), poi decresce fino a $2$ (escluso).
+\begin{ris}
+$k\le1$ o $k>\frac52$: nessuna soluzione \quad $1<k\le2$: una soluzione \quad $2<k<\frac52$: due soluzioni \quad $k=\frac52$: una soluzione ($x=\frac\pi3$).
+\end{ris}
+(In $k=2$ l'estremo $x=\frac\pi2$ \`e escluso: resta solo $x=\frac\pi6$.)
+\par\medskip\textbf{Secondo metodo: sistema misto.} Dalla forma $f=\frac32+\frac{\sqrt3}2\sen2x-\frac12\cos2x$, con $X=\cos2x$, $Y=\sen2x$ l'equazione $f(x)=k$ diventa
+\[
+\begin{cases}\frac{\sqrt3}2Y-\frac12X=k-\frac32\\[2pt] X^2+Y^2=1\end{cases}
+\]
+(retta di coefficiente angolare $\frac1{\sqrt3}$, distanza dall'origine $\left|k-\frac32\right|$). Da $0<x<\frac\pi2$ segue $0<2x<\pi$: arco $Y>0$ della circonferenza, senza gli estremi $(\pm1;0)$.
+\begin{itemize}[itemsep=1pt]
+\item \emph{Tangenza:} $\left|k-\frac32\right|=1$. Per $k=\frac52$ il punto di tangenza \`e $\left(-\frac12;\frac{\sqrt3}2\right)$, cio\`e $2x=\frac{2\pi}3$, $x=\frac\pi3$: appartiene all'arco. Per $k=\frac12$ la tangenza \`e in $\left(\frac12;-\frac{\sqrt3}2\right)$, sotto l'asse $X$: non conta.
+\item \emph{Passaggio per $(1;0)$:} $-\frac12=k-\frac32\Rightarrow k=1$. L'altra intersezione \`e $\left(-\frac12;-\frac{\sqrt3}2\right)$, nel semipiano $Y<0$: \textbf{nessuna soluzione}.
+\item \emph{Passaggio per $(-1;0)$:} $\frac12=k-\frac32\Rightarrow k=2$. L'altra intersezione \`e $\left(\frac12;\frac{\sqrt3}2\right)$, cio\`e $2x=\frac\pi3$, $x=\frac\pi6$: \textbf{una soluzione}.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=2.6cm,>=stealth,font=\footnotesize]
+\begin{scope}
+\clip (-1.45,-0.25) rectangle (1.45,1.45);
+\draw[->] (-1.4,0)--(1.4,0) node[above]{$X$};
+\draw[->] (0,-0.2)--(0,1.4) node[right]{$Y$};
+\draw[gray!60] (0,0) circle (1);
+\draw[gray,dashed] ({-1.5},{(-1.5+2*(-0.5))/sqrt(3)})--({1.5},{(1.5+2*(-0.5))/sqrt(3)});
+\draw[orange!80!black,thick] ({-1.5},{(-1.5+2*0.5)/sqrt(3)})--({1.5},{(1.5+2*0.5)/sqrt(3)});
+\draw[green!50!black,thick] ({-1.5},{(-1.5+2*0.75)/sqrt(3)})--({1.5},{(1.5+2*0.75)/sqrt(3)});
+\draw[red!70!black,thick] ({-1.5},{(-1.5+2)/sqrt(3)})--({1.5},{(1.5+2)/sqrt(3)});
+\draw[blue!70!black,very thick] (1,0) arc (0:180:1);
+\end{scope}
+\draw[fill=white] (1,0) circle (1.4pt);
+\draw[fill=white] (-1,0) circle (1.4pt);
+\fill[red!70!black] (-0.5,0.866) circle (1.3pt);
+\end{tikzpicture}
+
+\small\emph{Semicirconferenza aperta (blu) e rette per $k=1$ (grigio tratteggiato), $k=2$ (arancio), $k=\frac94$ (verde), $k=\frac52$ (rosso, tangente).}
+\end{center}
+\begin{ris}
+Stesso risultato del primo metodo: $k\le1$ o $k>\frac52$: nessuna \quad $1<k\le2$: una \quad $2<k<\frac52$: due (es.\ $k=\frac94$) \quad $k=\frac52$: una.
+\end{ris}
+
+
+\sol{P2 (equilatero $ACD$ su $AC$).}
+\textbf{a)} $CD=AC=a\cos x$, $\angle BCD=90^\circ+60^\circ=150^\circ$. Teorema del coseno in $BCD$: $BD^2=a^2\sen^2x+a^2\cos^2x-2a^2\sen x\cos x\cos150^\circ=a^2(1+\sqrt3\sen x\cos x)$.
+\begin{ris}
+$f(x)=1+\sqrt3\sen x\cos x-\sen^2x$, \quad $0<x<\frac\pi2$.
+\end{ris}
+\textbf{b)} $f=1+\frac{\sqrt3}2\sen2x-\frac{1-\cos2x}2=\frac12+\left(\frac{\sqrt3}2\sen2x+\frac12\cos2x\right)$; $R=1$, $\varphi=\frac\pi6$.
+\begin{ris}
+$f(x)=\sen\!\left(2x+\frac\pi6\right)+\frac12$.
+\end{ris}
+Massimo $\frac32$ in $x=\frac\pi6$, minimo $-\frac12$ in $x=\frac{2\pi}3$ (fuori dominio). Estremi: $f(0)=1$, $f\!\left(\frac\pi2\right)=0$ (entrambi esclusi). Traslazione: $\frac\pi{12}$ a sinistra, $\frac12$ in alto.
+\begin{center}
+\grafico{0.5+sin(2*deg(\t)+30)}{-0.5}{1.5}{-0.5/{-\frac12},0.5/{\frac12},1/1,1.5/{\frac32}}{pi/2}
+\end{center}
+\textbf{c)} $f\ge1\Leftrightarrow\sen\!\left(2x+\frac\pi6\right)\ge\frac12\Leftrightarrow\frac\pi6\le2x+\frac\pi6\le\frac{5\pi}6\Leftrightarrow0\le x\le\frac\pi3$; con $x>0$:
+\begin{ris}
+$0<x\le\dfrac\pi3$.
+\end{ris}
+\textbf{d)} $f$ cresce da $1$ (escluso) a $\frac32$ in $x=\frac\pi6$, poi decresce fino a $0$ (escluso).
+\begin{ris}
+$k\le0$ o $k>\frac32$: nessuna soluzione \quad $0<k\le1$: una soluzione \quad $1<k<\frac32$: due soluzioni \quad $k=\frac32$: una soluzione ($x=\frac\pi6$).
+\end{ris}
+\par\textbf{Sistema misto.} $f=\frac12+\frac{\sqrt3}2\sen2x+\frac12\cos2x$, quindi con $X=\cos2x$, $Y=\sen2x$: retta $\frac12X+\frac{\sqrt3}2Y=k-\frac12$ e arco $Y>0$ (estremi esclusi). Tangenza per $k-\frac12=1$, $k=\frac32$, nel punto $\left(\frac12;\frac{\sqrt3}2\right)$, cio\`e $2x=\frac\pi3$, $x=\frac\pi6$ (sull'arco). Per $(1;0)$: $k=1$, altra intersezione $\left(-\frac12;\frac{\sqrt3}2\right)$, $2x=\frac{2\pi}3$, $x=\frac\pi3$: \textbf{una} soluzione. Per $(-1;0)$: $k=0$, l'altra intersezione \`e sotto l'asse $X$: \textbf{nessuna}. Si ritrova il risultato del riquadro: $0<k\le1$ una soluzione, $1<k<\frac32$ due, $k=\frac32$ una.
+
+
+\sol{P3 (equilatero $ABD$ su $AB$).}
+\textbf{a)} $AD=a$; $D$ \`e dalla parte opposta di $C$ rispetto ad $AB$, quindi $\angle CAD=x+60^\circ$. Teorema del coseno in $ACD$:
+\begin{align*}
+CD^2&=a^2\cos^2x+a^2-2a^2\cos x\cos(x+60^\circ)\\
+&=a^2\left[\cos^2x+1-\cos^2x+\sqrt3\sen x\cos x\right]=a^2\left(1+\sqrt3\sen x\cos x\right).
+\end{align*}
+\begin{ris}
+$f(x)=1+\sqrt3\sen x\cos x$, \quad $0<x<\frac\pi2$.
+\end{ris}
+\textbf{b)} $f(x)=\frac{\sqrt3}2\sen2x+1$: \`e gi\`a in forma armonica con $\varphi=0$, ampiezza $\frac{\sqrt3}2$, nessuna traslazione orizzontale, traslazione verticale $1$. Periodo $\pi$, immagine su $\mathbb{R}$: $\left[1-\frac{\sqrt3}2;1+\frac{\sqrt3}2\right]$.
+\begin{center}
+\grafico{1+0.866025*sin(2*deg(\t))}{0}{2}{0.134/{1-\frac{\sqrt3}{2}},1/1,1.866/{1+\frac{\sqrt3}{2}}}{pi/2}
+\end{center}
+\textbf{c)} Massimo in $x=\frac\pi4$: $f=1+\frac{\sqrt3}2$, quindi $CD=a\sqrt{1+\frac{\sqrt3}2}=a\,\frac{\sqrt{4+2\sqrt3}}2$; poich\'e $4+2\sqrt3=(1+\sqrt3)^2$, $CD=a\,\frac{1+\sqrt3}2$.
+\begin{ris}
+$CD_{\max}=\dfrac{1+\sqrt3}{2}\,a$ \quad per $x=\dfrac\pi4$.
+\end{ris}
+\textbf{d)} $1+\frac{\sqrt3}2\sen2x\ge\frac74\Leftrightarrow\sen2x\ge\frac{3}{4}\cdot\frac{2}{\sqrt3}=\frac{\sqrt3}2\Leftrightarrow\frac\pi3\le2x\le\frac{2\pi}3$.
+\begin{ris}
+$\dfrac\pi6\le x\le\dfrac\pi3$.
+\end{ris}
+\textbf{e)} Dal grafico: da $1$ (escluso) a $1+\frac{\sqrt3}2$ in $x=\frac\pi4$, poi di nuovo a $1$ (escluso).
+\begin{ris}
+$k\le1$ o $k>1+\frac{\sqrt3}2$: nessuna \quad $1<k<1+\frac{\sqrt3}2$: due soluzioni \quad $k=1+\frac{\sqrt3}2$: una soluzione.
+\end{ris}
+\par\textbf{Sistema misto.} Qui $f=1+\frac{\sqrt3}2\sen2x$: con $Y=\sen2x$ e $X=\cos2x$ le rette sono \emph{orizzontali}, $Y=\frac{2}{\sqrt3}(k-1)$, e l'arco \`e la semicirconferenza aperta $Y>0$. Per $0<Y<1$ ci sono \textbf{due} punti; per $Y=1$ la retta \`e tangente in $(0;1)$ ($2x=\frac\pi2$, $x=\frac\pi4$): una soluzione; per $Y=0$ la retta passa per gli estremi esclusi: nessuna. Quindi $0<\frac2{\sqrt3}(k-1)<1\Leftrightarrow1<k<1+\frac{\sqrt3}2$ (due soluzioni), come sopra.
+
+
+%==========================================================
+\section*{Parte C -- Triangoli e perimetro}
+
+\sol{T1.}
+$\sen\hat B=\frac35$, triangolo acutangolo $\Rightarrow\cos\hat B=\frac45$. Quindi
+\[
+\sen\hat C=\sen(\hat A+\hat B)=\frac{\sqrt3}2\cdot\frac45+\frac12\cdot\frac35=\frac{4\sqrt3+3}{10}.
+\]
+Teorema dei seni: $2R=\dfrac{AB}{\sen\hat C}=\dfrac{(4\sqrt3+3)a}{(4\sqrt3+3)/10}=10a$.\\
+$BC=2R\sen\hat A=10a\cdot\frac{\sqrt3}2=5\sqrt3\,a$; \quad $AC=2R\sen\hat B=10a\cdot\frac35=6a$.\\
+(Verifica acutangolo: $\hat C\approx83{,}1^\circ$.)
+\begin{ris}
+$2p=(4\sqrt3+3+5\sqrt3+6)a=9(\sqrt3+1)\,a$; \quad area $=\frac12AB\cdot AC\sen\hat A=\dfrac{36+9\sqrt3}2\,a^2$.
+\end{ris}
+
+\sol{T2.}
+$\cos\hat B=\frac5{13}$, $\sen\hat C=\sen(\hat A+\hat B)=\frac{\sqrt2}2\left(\frac5{13}+\frac{12}{13}\right)=\frac{17\sqrt2}{26}$.\\
+$2R=\dfrac{17\sqrt2\,a}{17\sqrt2/26}=26a$; \quad $BC=26a\cdot\frac{\sqrt2}2=13\sqrt2\,a$; \quad $AC=26a\cdot\frac{12}{13}=24a$.\\
+Controllo: $\cos\hat C=-\cos(\hat A+\hat B)=\frac{7\sqrt2}{26}>0$, triangolo acutangolo.
+\begin{ris}
+$2p=(17\sqrt2+13\sqrt2+24)a=(24+30\sqrt2)\,a$; \quad area $=\frac12\cdot17\sqrt2\,a\cdot24a\cdot\frac{\sqrt2}2=204\,a^2$.
+\end{ris}
+
+\sol{T3.}
+Teorema del coseno: $BC^2=25a^2+64a^2-2\cdot5\cdot8\,a^2\cdot\frac12=49a^2\Rightarrow BC=7a$.\\
+$2R=\dfrac{BC}{\sen\hat A}=\dfrac{7a}{\sqrt3/2}=\dfrac{14a}{\sqrt3}\Rightarrow R=\dfrac{7\sqrt3}3a$.\\
+$\cos\hat B=\dfrac{AB^2+BC^2-AC^2}{2\,AB\cdot BC}=\dfrac{25+49-64}{70}=\dfrac17$.\\
+Il lato maggiore \`e $AC$ ($8a$) opposto a $\hat B$ e $\cos\hat B>0$: tutti gli angoli sono acuti.
+\begin{ris}
+$2p=20a$, \quad $R=\dfrac{7\sqrt3}3\,a$, \quad $\cos\hat B=\dfrac17$, \quad triangolo acutangolo.
+\end{ris}
+
+%==========================================================
+\section*{Parte D -- Dimostrazioni}
+
+\sol{D1.}
+Sia $\ell$ il lato e $P$ sull'arco $BC$ che non contiene $A$ (quadrilatero $ABPC$ inscritto).
+
+\emph{Con Tolomeo:} $PA\cdot BC=PB\cdot AC+PC\cdot AB$. Essendo $BC=AC=AB=\ell$, dividendo per $\ell$: $PA=PB+PC$.
+
+\emph{Con la trigonometria:} sia $R$ il raggio e $\angle PBC=\alpha$, con $0<\alpha<60^\circ$. Allora $\angle BPC=120^\circ$ (angolo opposto ad $A$ nel quadrilatero inscritto: $180^\circ-60^\circ$) e $\angle PCB=60^\circ-\alpha$. Per il teorema della corda:
+\[
+PC=2R\sen\alpha,\qquad PB=2R\sen(60^\circ-\alpha),\qquad PA=2R\sen(\angle PBA)=2R\sen(60^\circ+\alpha),
+\]
+perch\'e $\angle PBA=\angle PBC+\angle CBA=\alpha+60^\circ$ ($P$ e $A$ sono da parti opposte rispetto a $BC$). Con la prostaferesi:
+\[
+PB+PC=2R\left[\sen\alpha+\sen(60^\circ-\alpha)\right]=2R\cdot2\sen30^\circ\cos(\alpha-30^\circ)=2R\cos(\alpha-30^\circ)=2R\sen(60^\circ+\alpha)=PA .
+\]
+\emph{Altri casi.} Se $P$ sta sull'arco $CA$ (non contenente $B$) o $AB$ (non contenente $C$), il vertice pi\`u lontano \`e rispettivamente $B$ o $C$ e la dimostrazione \`e identica scambiando i nomi dei vertici. Se $P$ \`e un vertice, ad esempio $P=B$: la distanza maggiore \`e $\ell=BA=BC$, e vale $\ell=0+\ell$.
+\begin{ris}
+In ogni caso la distanza maggiore \`e la somma delle altre due.
+\end{ris}
+
+\sol{D2.}
+Poniamo l'origine nel centro, $R$ il raggio, $\ell=R\sqrt3$ il lato. I vertici sono $V_j\left(R\cos\alpha_j;R\sen\alpha_j\right)$ con $\alpha_j=\alpha_0+j\cdot120^\circ$. Per $P(R\cos\theta;R\sen\theta)$:
+\[
+PV_j^2=2R^2\left[1-\cos(\theta-\alpha_j)\right].
+\]
+La somma di tre coseni di angoli equidistanti di $120^\circ$ \`e nulla ($\cos\beta+\cos(\beta+120^\circ)+\cos(\beta+240^\circ)=0$), quindi
+\[
+PA^2+PB^2+PC^2=6R^2=2\cdot3R^2=2\ell^2 .
+\]
+\begin{ris}
+$PA^2+PB^2+PC^2=2\ell^2$, costante. (Controllo con $P=A$: $0+\ell^2+\ell^2=2\ell^2$.)
+\end{ris}
+
+\sol{D3.}
+Il quadrilatero $APBC$ \`e inscritto (nell'ordine sulla circonferenza: $A,P,B,C$) con diagonali $AB$ e $PC$. Teorema di Tolomeo:
+\[
+AB\cdot PC=AP\cdot BC+PB\cdot CA .
+\]
+Con $AB=BC=s$ e $CA=s\sqrt2$ (diagonale): $s\cdot PC=s\cdot PA+\sqrt2\,s\cdot PB$, da cui
+\begin{ris}
+$PC=PA+\sqrt2\,PB$. \quad (Controlli: $P=A$ d\`a $s\sqrt2=0+\sqrt2\,s$; $P=B$ d\`a $s=s+0$.)
+\end{ris}
+
+\end{document}
