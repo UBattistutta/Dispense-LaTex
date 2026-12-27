@@ -3,6 +3,9 @@
 __pycache__/
 *.py[cod]
 .vscode/
+!.vscode/
+.vscode/*
+!.vscode/settings.json
 data/
 *.log
 .DS_Store
@@ -10,5 +13,6 @@ data/
 *.gz
 *.toc
 *.pdf
+!pdf/*/**/*.pdf
 *.out 
 *.blg

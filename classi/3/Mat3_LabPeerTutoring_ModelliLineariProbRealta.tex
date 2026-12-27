@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}\newcommand{\euro}{\texteuro}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2cm}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{booktabs,array}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Laboratorio di Peer Tutoring -- Modelli lineari}
+\rhead{Classe 3\textsuperscript{a} Liceo Scientifico Galilei}
+\cfoot{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newtcolorbox{mybox}[1][]{colback=gray!8,colframe=gray!60,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{tip}[1][]{colback=blue!5,colframe=blue!40!black,fonttitle=\bfseries,title={#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Inidicazioni Guida per il Laboratorio di matematica di Peer Tutoring}\\[2pt]
+{\large\bfseries  Modelli lineari per risolvere problemi -- Qual è il miglior fornitore di patate?}\\[2pt]
+ 
+\end{center}
+
+\begin{mybox}[Quadro generale]
+\textbf{Quando:} lunedì, ore 11:40--12:40. \textbf{Gruppi:} 3--4 alunni di terza media per ogni tutor, un dispositivo per gruppo.\\
+\textbf{Scaletta:} introduzione alla classe (\textbf{3 minuti}, a cura dei responsabili) $\rightarrow$ presentazione del problema nei gruppi (2--3 minuti, ogni tutor) $\rightarrow$ laboratorio (circa 40 minuti) $\rightarrow$ debriefing (ultimi 10 minuti).\\
+\textbf{Obiettivo minimo:} i ragazzi sanno \emph{costruire} e \emph{leggere} i grafici dei due fornitori (punto 1) e capire da quale quantità conviene il fornitore B (punto 2). I punti 3--6 del testo restano come sfida facoltativa per i gruppi veloci.
+\end{mybox}
+
+%=========================================================
+\section{Introduzione alla classe (3 minuti) -- a cura dei responsabili}
+
+\textbf{Obiettivo:} presentarsi, far capire che la matematica serve a decidere cose vere e annunciare che oggi useranno gli strumenti che noi stiamo imparando al liceo. Il problema delle patate \textbf{non} si spiega qui: lo presenta ogni tutor al proprio gruppo (sezione successiva). Parla un solo responsabile; sotto trovate una traccia, da dire con parole vostre.
+
+\begin{center}
+\begin{tabular}{@{}p{1.9cm}p{14.4cm}@{}}
+\toprule
+\textbf{Tempo} & \textbf{Punti da toccare}\\
+\midrule
+0:00--0:30 & \textbf{Presentazione.} Nome, scuola (Liceo Scientifico Galilei, indirizzo Scienze Applicate, classe terza). Due anni fa eravamo nei vostri banchi. Oggi ogni mio compagno starà con un piccolo gruppo di voi per un'ora di matematica un po' diversa.\\[4pt]
+0:30--1:15 & \textbf{La matematica che ricordiamo.} Alle medie espressioni ed equazioni sembravano spesso una macchinetta: si fanno i passaggi, esce un numero, e viene da chiedersi ``ma a cosa serve?''. Domanda alla classe: \emph{chi se l'è chiesto almeno una volta?} (mani alzate). Anche noi: è una domanda giusta.\\[4pt]
+1:15--2:15 & \textbf{La matematica che serve.} Al liceo abbiamo capito che quei passaggi sono \emph{attrezzi}: da soli non dicono niente, ma servono per rispondere a domande vere. Esempi vicini a loro: quale abbonamento del telefono conviene? Biglietto singolo o tessera mensile? Noleggio di un monopattino a minuto o a tariffa fissa? Sono scelte che si possono \emph{calcolare} invece di tirare a indovinare.\\[4pt]
+2:15--2:45 & \textbf{Cosa faremo oggi.} Un problema vero, senza risposta in fondo al libro: lo risolveremo con quello che già conoscete (tabelle, piano cartesiano, punti), prima a mano su un foglio, poi con il computer per controllare, come si fa davvero.\\[4pt]
+2:45--3:00 & \textbf{Come lavoreremo.} Piccoli gruppi con un tutor del liceo; non siamo professori e non ci sono voti. Sbagliare è utile. Regola: provate voi, noi facciamo domande. Alla fine ci direte se la matematica vi è sembrata più utile del solito.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}[Consigli]
+Provate a voce alta cronometrandovi: stare nei 3 minuti è più importante che dire ogni parola. Alla lavagna non serve nulla. Le domande a mano alzata servono a rompere il ghiaccio, non a interrogare.
+\end{tip}
+
+%=========================================================
+\section{Avvio nel piccolo gruppo (2--3 minuti) -- a cura di ogni tutor}
+
+Questa è la \textbf{presentazione del problema che ogni tutor fa al proprio gruppo}, subito dopo l'introduzione generale. È un esempio di come potrebbe svolgersi: ognuno lo adatta con parole proprie. Materiale utile: foglio e matita per scrivere la tabella dei listini e disegnare gli assi.
+
+\begin{center}
+\begin{tabular}{@{}p{1.8cm}p{14.5cm}@{}}
+\toprule
+\textbf{Tempo} & \textbf{Cosa si dice / si fa}\\
+\midrule
+0:00--0:30 & \textbf{Ci presentiamo.} Tutor: ``Io sono \dots{} e starò con voi per tutta l'ora. Facciamo prima conoscenza: nome e una cosa che vi piace fare. Poi vi presento il problema.''\\[3pt]
+0:30--1:30 & \textbf{Il problema.} Tutor: ``Paolo ha un ristorante e ogni settimana compra le patate. Ha due fornitori. Il fornitore \textbf{A} vende a 0,60~\euro{} al chilo, sempre. Il fornitore \textbf{B} vende a 0,65~\euro{} al chilo fino a 15~kg; ma \emph{per i chili oltre i 15} fa 10 centesimi di sconto, cioè li fa pagare 0,55~\euro{} al chilo.''\\
+& Il tutor scrive i due listini in una tabella:\\
+& \quad A: \; 0,60~\euro/kg \quad $|$ \quad B: \; 0,65~\euro/kg fino a 15~kg, \; 0,55~\euro/kg per i kg oltre 15.\\[3pt]
+1:30--2:00 & \textbf{Prova a indovinare.} Tutor: ``Se Paolo compra 10~kg, chi conviene? E se ne compra 100? Alzate la mano: A o B?'' (Contare le mani e scriverle alla lavagna: servirà nel debriefing per vedere chi aveva intuito.)\\[3pt]
+2:00--2:40 & \textbf{L'idea di lavoro.} Tutor: ``Per decidere non basta intuire: costruiamo una \emph{fotografia} dei due prezzi. Per ogni quantità calcoliamo quanto si paga e mettiamo un puntino su un foglio quadrettato: i puntini disegnano una linea. Prima lo facciamo \textbf{a mano}, poi lo rifacciamo \textbf{al computer} per controllare e per vedere cosa succede anche con quantità enormi.''\\
+& Il tutor disegna un piano cartesiano con: asse orizzontale = \emph{chili}, asse verticale = \emph{euro da pagare}.\\[3pt]
+2:40--3:00 & \textbf{La domanda finale.} Tutor: ``Alla fine dovrete rispondere a una domanda: \emph{da quanti chili in poi conviene il fornitore B?} Ogni gruppo ha un tutor. Pronti? Si parte!''\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tip}[Consigli per la presentazione]
+Niente formule: solo tabella listini e assi cartesiani. Linguaggio: ``quanto pago'' invece di ``costo in funzione di $x$''; la parola \emph{funzione} si introduce solo nel debriefing.
+\end{tip}
+
+%=========================================================
+\section{Svolgimento del laboratorio (40 minuti) -- guida per i tutor}
+
+\textbf{Ruolo del tutor:} non dà risposte, fa domande. Se un gruppo è bloccato, riformulate la domanda o fate un esempio numerico semplice. Fate scrivere a turno i membri del gruppo.
+
+\textbf{Materiale per ogni gruppo:} 1 foglio quadrettato (o la griglia della scheda allegata), 2 pennarelli/matite colorate (rosso = A, blu = B), righello, calcolatrice, il dispositivo con GeoGebra o Desmos aperto (browser; non serve account).
+
+\subsection*{Fase 0 -- Ci presentiamo e ci organizziamo (3 min)}
+Ognuno dice il suo nome. Si assegnano i ruoli: \emph{calcolatore}, \emph{disegnatore}, \emph{controllore} (verifica i conti), \emph{portavoce}. I ruoli ruotano a ogni fase.
+
+\subsection*{Fase 1 -- Capire il problema e riempire le tabelle (8 min)}
+\textbf{Domande guida}
+\begin{itemize}[nosep]
+\item ``Quanto paga Paolo per 10~kg dal fornitore A? E per 20~kg?'' (6~\euro{} e 12~\euro).
+\item ``E dal fornitore B per 10~kg?'' (6,50~\euro).
+\item ``E per 20~kg da B? Attenzione: i primi 15 kg a quanto? E i 5 kg che avanzano?'' (9,75 + 5$\cdot$0,55 = 12,50~\euro).
+\end{itemize}
+Poi ogni gruppo completa la tabella della scheda (punti $x=0,5,10,15,20,25,30,35,40$).
+
+\textbf{Tabella corretta (per il tutor)}
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+kg & 0 & 5 & 10 & 15 & 20 & 25 & 30 & 35 & 40\\\hline
+A (\euro) & 0 & 3 & 6 & 9 & 12 & 15 & 18 & 21 & 24\\
+B (\euro) & 0 & 3,25 & 6,50 & 9,75 & 12,50 & 15,25 & 18 & 20,75 & 23,50\\
+\end{tabular}
+\end{center}
+\textbf{Errori tipici:} (1) applicare lo sconto di 10 centesimi a \emph{tutti} i chili e non solo a quelli oltre i 15; (2) calcolare per 20~kg: $20\cdot0{,}55$ invece di $15\cdot0{,}65+5\cdot0{,}55$. Soluzione: far spiegare a voce ``i primi 15 kg a quanto? i restanti?''.
+
+\subsection*{Fase 2 -- Il grafico a mano (10 min)}
+\begin{enumerate}[nosep]
+\item Si scelgono le scale: asse orizzontale 1 quadretto = 1~kg (o 5 kg = 2 quadretti), asse verticale 1 quadretto = 1~\euro.
+\item \textbf{Fornitore A (rosso):} si segnano i punti della tabella. \emph{Domanda:} ``Che figura formano? Se ne mettessi altri in mezzo, dove cadrebbero?'' $\rightarrow$ allineati: si traccia la retta con il righello, che parte dall'origine. \emph{Perché parte da 0?} Perché 0~kg costano 0~\euro.
+\item \textbf{Fornitore B (blu):} si segnano i punti. \emph{Domanda:} ``I punti da 0 a 15~kg e quelli da 15 in poi stanno sulla stessa retta?'' Guardare con il righello: \textbf{no}, la linea cambia inclinazione in $x=15$. Si traccia un \emph{primo segmento} da 0 a 15~kg e un \emph{secondo segmento} (semiretta) da 15~kg in poi.
+\item \emph{Domanda sull'inclinazione:} ``Perché dopo i 15~kg la linea blu sale più piano?'' (ogni chilo in più costa meno: 0,55 invece di 0,65).
+\end{enumerate}
+\textbf{Vocabolario da far emergere (senza forzare):} \emph{variabile} (quanto compro), \emph{costo} (quanto pago), \emph{retta}, \emph{funzione a tratti} (una linea fatta di due pezzi).
+
+\subsection*{Fase 3 -- Lo stesso grafico con GeoGebra o Desmos (12 min)}
+Il computer serve per \textbf{controllare} il lavoro a mano e per guardare quantità più grandi. Il disegnatore del foglio detta, un altro scrive.
+
+\medskip
+\textbf{Opzione Desmos} (\texttt{desmos.com/calculator}). Scrivere una riga per volta:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Fornitore A: & \texttt{y = 0.6x}\\
+Fornitore B, primo tratto: & \texttt{y = 0.65x \{0 <= x <= 15\}}\\
+Fornitore B, secondo tratto: & \texttt{y = 0.55x + 1.5 \{x > 15\}}\\
+\end{tabular}
+\end{center}
+Le parentesi graffe \texttt{\{ \}} dicono a Desmos in quale intervallo disegnare. Per i punti, inserire una tabella (pulsante ``+'' $\rightarrow$ \emph{table}) con le coppie $(x,y)$ riempite a mano, così si vede che cadono sulle linee.
+
+\medskip
+\textbf{Opzione GeoGebra} (\texttt{geogebra.org/graphing}). Nella barra di inserimento:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Fornitore A: & \texttt{f(x) = 0.6x}\\
+Fornitore B: & \texttt{g(x) = Se(x <= 15, 0.65x, 0.55x + 1.5)}\\
+Punto d'incontro: & \texttt{Intersezione(f, g)}\\
+\end{tabular}
+\end{center}
+(Se l'interfaccia è in inglese: \texttt{If(x <= 15, 0.65x, 0.55x + 1.5)} e \texttt{Intersect(f, g)}. Usare il punto, non la virgola, per i decimali.)
+
+\begin{tip}[Da dove salta fuori 0,55x + 1,5? (solo per voi tutor)]
+Oltre i 15~kg si paga: $15\cdot 0{,}65 + (x-15)\cdot 0{,}55 = 9{,}75 + 0{,}55x - 8{,}25 = 0{,}55x + 1{,}50$.
+Ai ragazzi \textbf{non} si scrive la formula all'inizio: si fa notare che la linea blu dopo i 15~kg ``parte da 9,75 e sale di 0,55 ogni chilo''. Se un gruppo è forte e curioso, si può far scoprire la formula come sfida finale.
+\end{tip}
+
+\textbf{Suggerimenti pratici per il tutor.} Aprite voi il sito e controllate che il browser funzioni \emph{prima} dell'inizio. Se Desmos non riconosce una riga, controllate: punto al posto della virgola, simbolo \texttt{<=} corretto, parentesi graffe chiuse. Se la linea non si vede, fate zoom indietro: il grafico potrebbe essere fuori schermo. Per far toccare con mano il significato del \emph{tratto}, fate cancellare a un ragazzo la condizione \texttt{\{0 <= x <= 15\}} e osservate insieme cosa succede alle linee. Alla fine fate muovere il cursore o il dito sul punto d'incontro e leggere le coordinate $(30;\,18)$.
+
+\textbf{Controlli da fare insieme:} i punti disegnati a mano stanno sulle linee del computer? Se no: chi si è sbagliato, il foglio o il computer? Per trovare l'errore si ricalcola un punto.
+
+\subsection*{Fase 4 -- Rispondiamo alla domanda: quando conviene B? (7 min)}
+\textbf{Punto 2 del testo} (per ordini superiori ai 15~kg). Domande guida:
+\begin{itemize}[nosep]
+\item ``Per 20~kg quale linea è più alta? Chi costa meno?'' (B: 12,50 > 12; costa di più, quindi conviene A).
+\item ``Le due linee si incontrano? Dove?'' $\rightarrow$ punto $(30;\,18)$: a 30~kg i due fornitori costano uguale, 18~\euro.
+\item ``Prima di 30~kg chi sta sotto? E dopo?'' $\rightarrow$ dopo i 30~kg la linea blu sta sotto la rossa.
+\item \textbf{Verifica numerica:} 40~kg $\rightarrow$ A: 24~\euro, B: 23,50~\euro. Funziona!
+\end{itemize}
+
+\begin{mybox}[Risposta attesa]
+Per ordini fino a 30~kg conviene il fornitore A (a 30~kg i due prezzi coincidono, 18~\euro). \textbf{Per ordini superiori a 30~kg conviene il fornitore B.}
+\end{mybox}
+
+\textbf{Per i gruppi veloci (sfida facoltativa), una delle due:}
+\begin{enumerate}[nosep]
+\item \emph{Algebra:} trovare l'incontro con un'equazione: $0{,}6x = 0{,}55x + 1{,}5 \Rightarrow 0{,}05x=1{,}5 \Rightarrow x=30$.
+\item \emph{Punto 3 del testo:} se Paolo compra ogni volta 10~kg, 25~kg e 40~kg, quanto spende scegliendo sempre il fornitore più conveniente? (A: 6~\euro; A: 15~\euro; B: 23,50~\euro; totale 44,50~\euro.)
+\end{enumerate}
+
+\subsection*{Riepilogo dei tempi}
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Fase & Durata & Orario indicativo\\
+\midrule
+Presentazione dei responsabili & 3 min & 11:40--11:43\\
+0 -- Ruoli e organizzazione & 3 min & 11:43--11:46\\
+1 -- Tabelle & 8 min & 11:46--11:54\\
+2 -- Grafico a mano & 10 min & 11:54--12:04\\
+3 -- GeoGebra / Desmos & 12 min & 12:04--12:16\\
+4 -- Quando conviene B? & 7 min & 12:16--12:23\\
+Debriefing finale & 10--15 min & 12:23--12:40\\
+\bottomrule
+\end{tabular}
+\end{center}
+Se siete in ritardo, sacrificate la sfida facoltativa, non la Fase 3. Se siete in anticipo, proponete il punto 3.
+
+\subsection*{Debriefing finale (guida dai tutor, 10--15 min)}
+Un tutor per gruppo porta una risposta; un responsabile conduce.
+\begin{enumerate}[nosep]
+\item Ognuno risponde alla domanda: ``da quanti chili conviene B?'' Confronto con le mani alzate dell'inizio: chi aveva indovinato?
+\item ``Cosa è stato più facile con il foglio? E con il computer?''
+\item ``Dove serve questo nella vita vera?'' (offerte telefoniche, abbonamenti, tariffe, noleggi).
+\item Un'ultima parola: \emph{funzione} = regola che a ogni quantità associa un prezzo; \emph{retta} = prezzo che cresce sempre uguale; \emph{funzione a tratti} = regola che cambia a un certo punto.
+\item Breve feedback (post-it o parola singola): ``una cosa che ho imparato'' e ``una cosa che mi è piaciuta''.
+\end{enumerate}
+
+\clearpage
+%=========================================================
+\begin{center}
+{\LARGE\bfseries Qual è il miglior fornitore di patate?}\\[2pt]
+{\large Scheda del gruppo -- Terza media}
+\end{center}
+
+\textbf{Gruppo:} \hrulefill \qquad \textbf{Tutor:} \hrulefill
+
+\textbf{Il problema.} Paolo ha un ristorante e compra le patate da uno di questi due fornitori:
+\begin{itemize}[nosep]
+\item \textbf{Fornitore A:} 0,60~\euro{} al chilo, sempre.
+\item \textbf{Fornitore B:} 0,65~\euro{} al chilo fino a 15~kg. Per i chili \emph{oltre} i 15 il prezzo scende di 10 centesimi: quei chili costano 0,55~\euro{} l'uno.
+\end{itemize}
+
+\textbf{La nostra idea (prima di calcolare):} per 10~kg conviene \dotfill\quad per 100~kg conviene \dotfill
+
+\subsection*{Passo 1 -- Completa la tabella}
+Quanto paga Paolo? (scrivi i conti sul foglio, qui solo i risultati)
+
+\renewcommand{\arraystretch}{1.8}
+\begin{center}
+\begin{tabular}{|l|*{9}{p{1.3cm}|}}
+\hline
+Chili comprati & 0 & 5 & 10 & 15 & 20 & 25 & 30 & 35 & 40\\\hline
+Fornitore A (\euro) & & & & & & & & &\\\hline
+Fornitore B (\euro) & & & & & & & & &\\\hline
+\end{tabular}
+\end{center}
+\renewcommand{\arraystretch}{1}
+
+\emph{Aiuto per B oltre i 15~kg:} 15~kg a 0,65~\euro{} + i chili che avanzano a 0,55~\euro.
+
+\subsection*{Passo 2 -- Disegna i grafici sul foglio}
+Usa i \textbf{punti rossi per A} e i \textbf{punti blu per B}. Poi unisci i punti con il righello.
+
+\begin{center}
+\begin{tikzpicture}[x=0.40cm,y=0.40cm]
+\draw[step=1,gray!40,very thin] (0,0) grid (40,26);
+\draw[gray!70] (0,0) grid[step=5] (40,26);
+\draw[->,thick] (0,0) -- (41,0) node[right]{kg};
+\draw[->,thick] (0,0) -- (0,27) node[above]{\euro};
+\foreach \x in {0,5,...,40} \draw (\x,0.2) -- (\x,-0.2) node[below,font=\scriptsize]{\x};
+\foreach \y in {0,5,...,25} \draw (0.2,\y) -- (-0.2,\y) node[left,font=\scriptsize]{\y};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Osservo:}\\
+1. I punti rossi (A) formano \dotfill\\
+2. I punti blu (B) formano \dotfill\\
+3. La linea blu cambia dopo \underline{\hspace{1.5cm}}~kg. Perché sale più piano? \dotfill
+
+\subsection*{Passo 3 -- Controlla con il computer}
+Scegliete \textbf{uno} dei due programmi (si usano dal browser, senza registrarsi).
+
+\textbf{Con Desmos} -- \texttt{desmos.com/calculator}
+\begin{enumerate}[nosep]
+\item Nella prima riga a sinistra scrivi: \texttt{y = 0.6x} \quad (fornitore A). Usa il \textbf{punto} per i decimali, non la virgola.
+\item Nella seconda riga: \texttt{y = 0.65x \{0 <= x <= 15\}} \quad (B, primo tratto).
+\item Nella terza riga: \texttt{y = 0.55x + 1.5 \{x > 15\}} \quad (B, secondo tratto).
+\item Le parentesi graffe dicono a Desmos \emph{da dove a dove} disegnare la linea. Prova a cambiare il $15$ e guarda cosa succede.
+\item Per vedere il grafico intero usa i pulsanti \textbf{+ / $-$} a destra (zoom) o trascina il piano con il mouse/dito.
+\item Per verificare i tuoi punti: premi il pulsante \textbf{+} in alto a sinistra $\rightarrow$ \emph{table}, e copia le coppie (kg, euro) della tabella.
+\item Tocca il punto in cui le due linee si incontrano: compaiono le sue coordinate.
+\end{enumerate}
+
+\textbf{Con GeoGebra} -- \texttt{geogebra.org/graphing}
+\begin{enumerate}[nosep]
+\item Nella barra di inserimento scrivi: \texttt{f(x) = 0.6x} e premi Invio \quad (A).
+\item Poi: \texttt{g(x) = Se(x <= 15, 0.65x, 0.55x + 1.5)} \quad (B). Si legge: ``se $x$ è minore o uguale a 15 usa $0{,}65x$, altrimenti usa $0{,}55x+1{,}5$''. (Con il programma in inglese: \texttt{If}.)
+\item Per i tuoi punti scrivi, ad esempio, \texttt{(10, 6)} e premi Invio: compare un puntino. Controlla che stia sulla linea.
+\item Per trovare dove si incontrano le linee scrivi: \texttt{Intersezione(f, g)}. Il punto trovato mostra le coordinate.
+\item Zoom: rotellina del mouse o pulsanti in basso a destra.
+\end{enumerate}
+
+\textbf{Controllo:} i punti disegnati a mano stanno sulle linee del computer?\quad $\square$ sì \quad $\square$ no, ho corretto
+
+\subsection*{Passo 4 -- La risposta}
+\begin{itemize}[nosep]
+\item Le due linee si incontrano nel punto: (\underline{\hspace{1cm}} kg ; \underline{\hspace{1cm}} \euro).
+\item Fino a quel punto conviene il fornitore \underline{\hspace{1cm}}; dopo conviene il fornitore \underline{\hspace{1cm}}.
+\item Verifica con un numero a scelta: per \underline{\hspace{1cm}}~kg, A costa \underline{\hspace{1.2cm}} e B costa \underline{\hspace{1.2cm}}.
+\end{itemize}
+
+\textbf{Risposta del gruppo:} \dotfill\\[4pt]\dotfill
+
+\subsection*{Sfida per chi ha finito}
+Paolo compra in tre ordini 10~kg, 25~kg e 40~kg, scegliendo ogni volta il fornitore più conveniente. Quanto spende in tutto?
+
+\end{document}

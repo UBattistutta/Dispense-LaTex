@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[provide=*,main=italian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=1.4cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{enumitem,array,booktabs,tabularx,needspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\tg}{\operatorname{tg}}
+\newcommand{\cotg}{\operatorname{cotg}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tappa}[3]{\Needspace{9\baselineskip}\vspace{4pt}\hrule\vspace{3pt}{\large\textbf{Tappa #1 -- #2}}\hfill\textit{tempo indicativo: #3}\par\vspace{1pt}}
+\newcommand{\pg}[1]{\textbf{p.\,#1:}}
+\newcommand{\nd}{\textbf{p.\,\underline{\hspace{0.8cm}}:}\ }
+\newcommand{\blocco}[1]{\par\Needspace{5\baselineskip}\smallskip\textbf{#1}\par\nopagebreak}
+\pagestyle{plain}
+\begin{document}
+
+\begin{center}
+{\Large\textbf{SCHEDA DI RECUPERO -- Goniometria e trigonometria}}\\[3pt]
+
+\end{center}
+
+%==================================================================
+\section*{1. A cosa serve questa scheda}
+Questa scheda ti accompagna, \textbf{passo dopo passo}, verso la prova di recupero. Per ogni argomento della verifica trovi: il ripasso della teoria, le domande con cui controlli se l'hai capita, e gli esercizi del libro (\emph{Competenze alla prova}, problemi, quesiti, \emph{Fai il punto}) che \textbf{devi saper risolvere da solo}. I numeri degli esercizi sono quelli del libro di testo, con la \textbf{pagina} indicata (\textbf{p.}) perché la numerazione ricomincia in ogni capitolo; i risultati sono in azzurro tra parentesi quadre.
+
+\textbf{Tre livelli di esercizi:}
+$\bigstar$ \emph{da saper fare} (nucleo: senza questi non si è pronti);
+$\bigstar\bigstar$ \emph{per consolidare} (variano un dato o una richiesta);
+$\bigstar\bigstar\bigstar$ \emph{sfida} (per chi vuole puntare in alto).
+
+\textbf{Che cosa saprai fare alla fine.}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Risolvere equazioni, disequazioni e sistemi goniometrici, e leggere le soluzioni sulla circonferenza.
+\item Scrivere $y=A\sen(\omega x+\varphi)+B$ con il metodo dell'angolo aggiunto e tracciarne il grafico.
+\item Costruire la funzione $f(x)$ da un problema geometrico, con limitazioni, e discuterne grafico, disequazioni ed equazioni parametriche.
+\item Risolvere un triangolo qualunque con i teoremi dei seni e del coseno, anche con dati dati tramite seni o coseni.
+\item Dimostrare una relazione tra lunghezze in una figura inscritta in una circonferenza.
+\end{itemize}
+
+%------------------------------------------------------------------
+\section*{2. Come lavorare (e perché senza intelligenza artificiale)}
+Nel compito in classe non hai né chat, né app che risolvono dalla foto: hai solo \textbf{il tuo ragionamento}. Quel ragionamento si costruisce provando, sbagliando e correggendo \emph{con la tua testa}. Leggere una soluzione già fatta (da un'IA, da un'app, da un compagno) dà l'impressione di aver capito, ma non ti insegna a \emph{trovare tu} l'idea di partenza, che è proprio ciò che la verifica valuta.
+
+\textbf{Per questo ti chiedo di non usare l'intelligenza artificiale (né app che risolvono dalla foto) per risolvere gli esercizi.} Non è una questione di punizione: è l'unico modo per allenare quello che servirà davvero.
+
+\textbf{Metodo consigliato per ogni esercizio}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\arabic*.}]
+\item \textbf{Prova da solo}, con carta e penna, per almeno 10--15 minuti. Scrivi tutto, anche i tentativi che non portano da nessuna parte.
+\item Se ti blocchi, \textbf{rileggi la teoria della tappa} (e gli esempi svolti del libro) e riparti.
+\item Solo \textbf{alla fine} confronta il risultato con quello del libro. Se non coincide, cerca l'errore \emph{prima} di chiedere aiuto.
+\item Se ancora non torna, \textbf{chiedi al docente} (a lezione, o portando il tuo svolgimento) o a un compagno che lo ha risolto da solo: fai vedere cosa hai scritto, non solo il testo.
+\item Segna gli esercizi sbagliati sul \textbf{quaderno degli errori} (testo, dove ti sei bloccato, correzione, \emph{che cosa farai la prossima volta}).
+\end{enumerate}
+\textit{Usi consentiti:} calcolatrice scientifica per i valori numerici, grafici fatti a mano; software di grafica \emph{solo} per controllare un grafico già tracciato da te.
+
+%==================================================================
+\section*{3. Il percorso in sei tappe}
+\textit{I tempi sono indicativi e comprendono ripasso ed esercizi. Esegui le tappe nell'ordine: ciascuna usa le precedenti.}
+
+%------------------------------------------------------------------
+\tappa{1}{Equazioni, disequazioni e sistemi goniometrici}{2 ore}
+
+\blocco{Teoria da ripassare}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $\sen^2\alpha+\cos^2\alpha=1$, \ $\tg\alpha=\dfrac{\sen\alpha}{\cos\alpha}$; archi associati.
+\item Addizione: $\sen(\alpha\pm\beta)=\sen\alpha\cos\beta\pm\cos\alpha\sen\beta$, \ $\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sen\alpha\sen\beta$.
+\item Duplicazione: $\sen2\alpha=2\sen\alpha\cos\alpha$, \ $\cos2\alpha=\cos^2\alpha-\sen^2\alpha=1-2\sen^2\alpha=2\cos^2\alpha-1$; abbassamento $\sen^2\alpha=\frac{1-\cos2\alpha}{2}$, $\cos^2\alpha=\frac{1+\cos2\alpha}{2}$.
+\item Prostaferesi: $\sen p+\sen q=2\sen\frac{p+q}{2}\cos\frac{p-q}{2}$ (e le altre tre).
+\item Equazioni elementari: $\sen x=\sen\alpha\Rightarrow x=\alpha+2k\pi\ \vee\ x=\pi-\alpha+2k\pi$; $\cos x=\cos\alpha\Rightarrow x=\pm\alpha+2k\pi$; $\tg x=\tg\alpha\Rightarrow x=\alpha+k\pi$.
+\item Tipi di equazioni: elementari, riconducibili a un'unica funzione, \textbf{lineari} ($a\sen x+b\cos x=c$), \textbf{omogenee}.
+\item Disequazioni: si risolve prima l'equazione associata, poi si legge l'intervallo sulla circonferenza (o sul grafico). Frazionarie: studio del segno di numeratore e denominatore. Sistemi: intersezione delle soluzioni, di solito con una circonferenza o una retta dei segni.
+\end{itemize}
+
+\blocco{Domande di autocontrollo (rispondi senza appunti)}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\alph*)}]
+\item Come risolvi $a\sen x+b\cos x=c$? Con quali condizioni su $a,b,c$ ha soluzioni?
+\item Perché in $\tg x\ge\sqrt3$ non puoi scrivere semplicemente $x\ge\frac{\pi}{3}$? Qual è l'intervallo corretto?
+\item Dopo aver risolto una disequazione \emph{in un intervallo} (es.\ $0<x<\frac{\pi}{2}$), cosa devi sempre fare?
+\end{enumerate}
+
+\blocco{Esercizi}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+$\bigstar$ & \pg{907} equazioni 10, 11, 13, 15, 19, 20. \ \pg{908} disequazioni 37, 38, 39, 41, 43; sistemi di disequazioni 51, 52.\\
+$\bigstar\bigstar$ & \pg{907} equazioni 12, 14, 16, 18, 22, 29. \ \pg{908} disequazioni 42, 44, 47, 50; sistemi 53, 54.\\
+$\bigstar\bigstar\bigstar$ & \pg{907} equazioni 17, 30. \ \pg{908} disequazioni 40, 49. \ \pg{906} dimostra 6. \ \pg{912} \emph{Prova A}, es.\,2--4 (in 1 ora).\\\bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------------
+\tappa{2}{La forma $A\sen(\omega x+\varphi)+B$ e il grafico}{1,5 ore}
+
+\blocco{Teoria da ripassare}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Angolo aggiunto.} $p\sen\theta+q\cos\theta=R\sen(\theta+\varphi)$ con $R=\sqrt{p^2+q^2}$, $\cos\varphi=\dfrac pR$, $\sen\varphi=\dfrac qR$. Il segno di \emph{entrambi} (seno e coseno di $\varphi$) decide il quadrante.
+\item Per portare $f(x)$ (con $\sen^2x$, $\sen x\cos x$, $\cos^2x$) in questa forma: \textbf{abbassa il grado} con le formule di duplicazione, poi applica l'angolo aggiunto.
+\item \textbf{Grafico di $y=A\sen(\omega x+\varphi)+B$:} ampiezza $|A|$, periodo $T=\dfrac{2\pi}{\omega}$, traslazione orizzontale $-\dfrac{\varphi}{\omega}$ (riscrivi $\omega x+\varphi=\omega\!\left(x+\frac{\varphi}{\omega}\right)$), traslazione verticale $B$; massimo $B+|A|$, minimo $B-|A|$.
+\item Per il tratto relativo a un problema: indica \emph{con cerchietto vuoto} gli estremi esclusi e metti in evidenza solo l'intervallo ammesso.
+\end{itemize}
+
+\blocco{Domande di autocontrollo}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\alph*)}]
+\item In $y=\sqrt3\sen(2x-\frac{\pi}{3})+\frac52$: ampiezza, periodo, verso e misura della traslazione orizzontale, massimo, minimo? (Rispondi prima di calcolare.)
+\item Perché la traslazione è $\frac{\pi}{6}$ e non $\frac{\pi}{3}$?
+\item Come controlli subito se $\varphi$ è nel quadrante giusto?
+\end{enumerate}
+
+\blocco{Esercizi}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+$\bigstar$ & \pg{910} 73 (a, b). \ \pg{914} 84 (a, b, c), 85 (a, b). \ \pg{916} 94. \ \pg{909} 66.\\
+$\bigstar\bigstar$ & \pg{910} 73 (c), 75 (a, b). \ \pg{916} 93, 95.\\
+$\bigstar\bigstar\bigstar$ & \pg{909} 70. \ \pg{915} 86. \ \pg{917} 96.\\\bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------------
+\tappa{3}{Dal problema geometrico alla funzione $f(x)$}{2 ore}
+
+\blocco{Teoria e metodo da ripassare}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Triangoli rettangoli:} cateto $=$ ipotenusa $\cdot$ seno dell'angolo opposto $=$ ipotenusa $\cdot$ coseno dell'angolo adiacente; cateto $=$ altro cateto $\cdot\ \tg(\text{angolo opposto})$.
+\item \textbf{Teorema del coseno} (triangolo qualunque, con i lati e l'angolo compreso noti): $a^2=b^2+c^2-2bc\cos\alpha$. \textbf{Teorema della corda}: in una circonferenza di raggio $R$, una corda vale $2R\sen\gamma$, con $\gamma$ un qualsiasi angolo alla circonferenza che la sottende.
+\item \textbf{Strategia in 5 mosse:} (1) disegna la figura e \emph{scegli l'angolo incognito} $x$; (2) \textbf{scrivi le limitazioni} studiando i casi limite (cosa succede alla figura per i valori estremi?); (3) esprimi i segmenti con $x$ e con i dati; (4) scrivi la funzione e \textbf{semplifica i parametri} ($a$, $r$, \dots); (5) se serve, riscrivila con l'angolo aggiunto.
+\item Attenzione a costruzioni \emph{esterne} o \emph{interne} a una figura: cambiano gli angoli (somma o differenza!).
+\end{itemize}
+
+\blocco{Domande di autocontrollo}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\alph*)}]
+\item Come stabilisci le limitazioni di $x$? Perché agli estremi la figura è degenere?
+\item Se l'equilatero è costruito \emph{dentro} anziché \emph{fuori} il triangolo, cosa cambia nell'angolo da usare nel teorema del coseno?
+\item Se $f(x)$ contiene un parametro $a$ o $r$ che non si semplifica, cosa devi sospettare?
+\end{enumerate}
+
+\blocco{Esercizi}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+$\bigstar$ & \textbf{Esempio guidato} \pg{944--945} (\emph{Risolvere problemi sui triangoli rettangoli con un angolo incognito}). \ \pg{946} 101, 102, 103, 111. \ \pg{947} 112. \ \pg{952} 167, 169, 172. \ \pg{953} 174 (a passi guidati).\\
+$\bigstar\bigstar$ & \pg{952} 168, 170. \ \pg{953} 173, 175. \ \pg{967} 327, 328, 329.\\
+$\bigstar\bigstar\bigstar$ & \pg{953} 176. \ \pg{967} 330. \ \nd 204, 207, 235, 236, 239, 240.\\\bottomrule
+\end{tabularx}
+\textit{Nota: negli esercizi 239, 204 e 235 (capitolo \emph{Triangoli qualunque}) compaiono triangoli equilateri costruiti su un lato, molto simili a una parte della verifica.}
+
+%------------------------------------------------------------------
+\tappa{4}{Disequazioni e discussione di $f(x)=k$}{1 ora}
+
+\blocco{Teoria e metodo da ripassare}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Disequazione} $f(x)\ge c$: usa la forma $A\sen(\omega x+\varphi)+B$, isola il seno e risolvi $\sen t\ge m$ con $t=\omega x+\varphi$; poi torna a $x$ (dividi e sposta!) e \textbf{interseca con le limitazioni}.
+\item \textbf{Discussione} del numero di soluzioni di $f(x)=k$ (metodo grafico): disegna \emph{solo} il tratto relativo al problema, traccia la retta orizzontale $y=k$ e conta le intersezioni al variare di $k$. I valori critici sono: i valori della funzione \emph{agli estremi} (esclusi o inclusi), il \emph{massimo} e il \emph{minimo}.
+\item Attenzione agli estremi: un estremo escluso non è mai una soluzione, e un valore di $k$ può avere una soluzione in meno.
+\item Metodo alternativo (equazioni lineari in $\sen x$ e $\cos x$): con $X=\cos x$, $Y=\sen x$ si studia una retta che interseca un arco di circonferenza.
+\end{itemize}
+
+\blocco{Domande di autocontrollo}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\alph*)}]
+\item Perché devi contare le soluzioni solo nell'intervallo del problema e non su tutto il periodo?
+\item Come cambia la discussione se l'estremo sinistro dell'intervallo è \emph{incluso}?
+\item Con che metodo puoi ritrovare lo stesso risultato senza il grafico?
+\end{enumerate}
+
+\blocco{Esercizi}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+$\bigstar$ & \pg{921} 115. \ \pg{915} 88 (d). \ \pg{910} 74 (b). \ \pg{952} 172 (b: $f(x)\ge2$). \ \pg{953} 175 (per quali $x$ vale $f(x)=\frac92$). \ \pg{912} \emph{Prova B}, es.\,5 (1 ora, senza appunti).\\
+$\bigstar\bigstar$ & \pg{921} 119 (b). \ \pg{915} 86 (c). \ \nd 207 (b).\\
+$\bigstar\bigstar\bigstar$ & \nd 236 (massimo e minimo). \ \pg{967} 329, 330.\\\bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------------
+\tappa{5}{Triangoli qualunque: teoremi dei seni e del coseno}{1,5 ore}
+
+\blocco{Teoria da ripassare}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Teorema dei seni:} $\dfrac{a}{\sen\alpha}=\dfrac{b}{\sen\beta}=\dfrac{c}{\sen\gamma}=2R$ ($R$ raggio della circonferenza circoscritta). Si usa quando hai \emph{un lato e il suo angolo opposto} (anche in forma indiretta).
+\item \textbf{Teorema del coseno:} $a^2=b^2+c^2-2bc\cos\alpha$. Serve con due lati e l'angolo compreso, o con tre lati.
+\item $\alpha+\beta+\gamma=\pi$, quindi $\sen\gamma=\sen(\alpha+\beta)$ e $\cos\gamma=-\cos(\alpha+\beta)$: si ricava un seno \emph{mancante} con la formula di addizione.
+\item \textbf{Un dato è un seno?} Se $\sen\beta=\frac45$, $\cos\beta=\pm\frac35$: il segno si decide dall'ipotesi. In un triangolo \emph{acutangolo} il coseno è positivo; se l'angolo è ottuso, negativo. \textbf{Leggi sempre quest'informazione nel testo}: è un dato, non un dettaglio.
+\item Area: $\tfrac12bc\sen\alpha$. Se un dato è la tangente o la cotangente, ricava seno e coseno.
+\item Controllo finale: i lati trovati devono rispettare i teoremi (il lato maggiore è opposto all'angolo maggiore).
+\end{itemize}
+
+\blocco{Domande di autocontrollo}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\alph*)}]
+\item Quando conviene il teorema dei seni e quando quello del coseno?
+\item Se $\sen\beta=\frac45$ e il triangolo è acutangolo, quanto vale $\cos\beta$? E se fosse ottusangolo?
+\item È vero che $\sen(\alpha+\beta)=\sen\alpha+\sen\beta$? Se no, come lo mostri con un controesempio?
+\end{enumerate}
+
+\blocco{Esercizi}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+$\bigstar$ & \nd 192 (nota $\cotg\widehat A$), 208, 209 (test), 210, 211, 212, 213, 221, 222.\\
+$\bigstar\bigstar$ & \nd 195, 196, 198, 223, 229, 232. \ \emph{Competenze alla prova -- trigonometria:} \pg{978} 12; \pg{979} 17.\\
+$\bigstar\bigstar\bigstar$ & \nd 233, 234. \ \pg{978} \emph{Competenze alla prova}: 11. \ \pg{975} \emph{Fai il punto -- Triangoli qualunque}: 3, 6.\\\bottomrule
+\end{tabularx}
+
+%------------------------------------------------------------------
+\tappa{6}{Dimostrazioni con la circonferenza circoscritta}{1,5 ore}
+
+\blocco{Teoria e metodo da ripassare}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Angoli alla circonferenza}: sono la metà del corrispondente angolo al centro; angoli che insistono sullo stesso arco sono uguali. In un quadrilatero inscritto gli angoli opposti sono supplementari.
+\item \textbf{Teorema della corda}: $\text{corda}=2R\sen(\text{angolo alla circonferenza})$. Serve a trasformare le \emph{lunghezze} in \emph{seni}, e quindi a lavorare con le formule goniometriche.
+\item \textbf{Strategia di una dimostrazione di questo tipo:}
+\begin{enumerate}[itemsep=0pt,topsep=1pt,label=(\roman*)]
+\item disegna la figura e \textbf{scegli il caso} (per simmetria si può fissare la posizione del punto: motiva la scelta!);
+\item poni un angolo $\alpha$ come incognita e \emph{giustifica} gli altri angoli;
+\item scrivi tutte le lunghezze come $2R\sen(\cdots)$;
+\item usa addizione, prostaferesi o duplicazione fino a ottenere la tesi.
+\end{enumerate}
+\item \textbf{Alternativa:} teorema di Tolomeo (in un quadrilatero inscritto, prodotto delle diagonali $=$ somma dei prodotti dei lati opposti), \emph{se lo hai studiato}. Va nominato e giustificato (il quadrilatero deve essere inscritto, e vanno indicate le diagonali).
+\item Non dare per \emph{vere} uguaglianze o congruenze non dimostrate (es.\ ``$AB=AC$'', triangoli congruenti per due lati e un angolo non compreso).
+\end{itemize}
+
+\blocco{Domande di autocontrollo}
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\textbf{\alph*)}]
+\item Perché due angoli alla circonferenza che insistono su corde uguali (o sullo stesso arco) sono uguali?
+\item Che cosa significa ``per simmetria si può supporre\dots'' e come lo giustifichi in una frase?
+\item Una dimostrazione con un caso particolare (es.\ $P$ punto medio dell'arco) è completa?
+\end{enumerate}
+
+\blocco{Esercizi}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+$\bigstar$ & \pg{952} 165 (\emph{Eureka!}), 171 (a). \ \pg{978} \emph{Competenze alla prova -- Argomentare e dimostrare (trigonometria)}: 3, 4, 10.\\
+$\bigstar\bigstar$ & \nd 200. \ \pg{978} \emph{Competenze alla prova}: 2, 5, 7. \ \pg{975} \emph{Fai il punto -- Triangoli qualunque}: 5.\\
+$\bigstar\bigstar\bigstar$ & \pg{915} 91 (c). \ \pg{978} \emph{Competenze alla prova}: 1, 6. \ Ricerca una \textbf{seconda dimostrazione} di 171 (a) con un metodo diverso (Tolomeo o trigonometria).\\\bottomrule
+\end{tabularx}
+\textit{Nota: l'esercizio 171 (a) (p.\,952), \emph{dimostra che $AD+CD=BD$} in un quadrilatero con $AB=BC$ e $\widehat{ABC}=\frac{\pi}{3}$, ha la stessa struttura della dimostrazione richiesta in verifica.}
+
+%==================================================================
+\Needspace{22\baselineskip}
+\section*{4. Prima della prova: autovalutazione}
+\textbf{Simulazione.} Quando hai completato almeno le tappe $\bigstar$, fai la \textbf{Prova A} e la \textbf{Prova B} del libro (p.\,912), ciascuna in 1 ora, senza appunti e senza telefono. Correggile solo dopo, con le soluzioni del libro, e confronta dove perdi punti.
+
+\textbf{Struttura attesa della prova di recupero} (indicativa): un \emph{problema geometrico} con funzione goniometrica (limitazioni, forma con angolo aggiunto, grafico, disequazione, discussione); un \emph{triangolo da risolvere} con i teoremi dei seni e del coseno; una \emph{dimostrazione} in una circonferenza. Valutazione con la griglia di dipartimento.
+
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|Y|c|c|c|}
+\hline
+\textbf{So fare\dots} & \textbf{Sì} & \textbf{Quasi} & \textbf{No}\\\hline
+Risolvere equazioni goniometriche elementari, lineari, omogenee & $\square$ & $\square$ & $\square$\\\hline
+Risolvere disequazioni e sistemi goniometrici e intersecare con le limitazioni & $\square$ & $\square$ & $\square$\\\hline
+Scrivere $f(x)$ nella forma $A\sen(\omega x+\varphi)+B$ (con segno di $\varphi$ corretto) & $\square$ & $\square$ & $\square$\\\hline
+Tracciare il grafico indicando periodo, massimi, minimi e traslazioni & $\square$ & $\square$ & $\square$\\\hline
+Scegliere l'incognita, ricavare le limitazioni e scrivere la funzione di un problema & $\square$ & $\square$ & $\square$\\\hline
+Discutere $f(x)=k$ con i casi limite, evidenziando il tratto del problema & $\square$ & $\square$ & $\square$\\\hline
+Risolvere un triangolo con i teoremi dei seni e del coseno, leggendo ``acutangolo'' & $\square$ & $\square$ & $\square$\\\hline
+Dimostrare una relazione tra lunghezze con la circonferenza circoscritta & $\square$ & $\square$ & $\square$\\\hline
+\end{tabularx}
+
+\textbf{Se hai molti ``No'' o ``Quasi''}, torna alla tappa corrispondente e rifai gli esercizi $\bigstar$ senza guardare la soluzione. Non avere fretta: meglio meno esercizi, ma fatti bene e capiti.
+
+\textbf{Data della prova di recupero:} \underline{\hspace{3.2cm}} \quad \textbf{Sportello per dubbi:} \underline{\hspace{4cm}}
+
+\end{document}
+

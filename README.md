@@ -59,14 +59,28 @@ Questo archivio raccoglie le dispense che preparo per le mie classi. È organizz
 ## ℹ️ Come è organizzato l'archivio
 
 ```
-Dispense/
-├── 1/
-│   ├── Matematica/
-│   └── Fisica/
-├── 2/
-│   ├── Matematica/
-│   └── Fisica/
+classi/
+└── <classe>/<sorgente>.tex
+pdf/
+├── <pdf compilato>.pdf
+└── <classe>/<pdf archiviato>.pdf
 ```
+
+I sorgenti sono in `classi/<classe>/`; i PDF compilati vengono archiviati nella cartella corrispondente sotto `pdf/`.
+
+### Archiviare un PDF
+
+In VS Code, il pulsante **Build LaTeX project** usa la ricetta `latexmk + archivia PDF`: compila il sorgente e, se si trova sotto `classi/`, archivia il PDF nella cartella della classe e rimuove il relativo `.synctex.gz`. I PDF vengono creati in `pdf/` e i file ausiliari in `build/`. La configurazione è in `.vscode/settings.json`.
+
+Per eseguire l'archiviazione manualmente da PowerShell, dopo aver compilato:
+
+```powershell
+.\scripts\archivia-pdf.ps1 "classi\3\Mat3_DispenseRecuperoRettaePc.tex"
+```
+
+Il comando copia `pdf\Mat3_DispenseRecuperoRettaePc.pdf` in `pdf\3\Mat3_DispenseRecuperoRettaePc.pdf` e rimuove il relativo file temporaneo `.synctex.gz`.
+
+Se PowerShell blocca l'esecuzione manuale, sblocca una volta lo script con `Unblock-File -LiteralPath ".\scripts\archivia-pdf.ps1"`. La ricetta di VS Code avvia lo script in un processo temporaneo con policy `Bypass`, senza modificare le impostazioni permanenti.
 
 > ⚠️ **Nota:** questo repository contiene solo materiale didattico di consultazione (dispense). Verifiche, soluzioni e griglie di correzione **non** sono qui, ma in un archivio separato ad accesso riservato.
 

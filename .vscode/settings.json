@@ -1,0 +1,42 @@
+{
+    "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/pdf",
+    "latex-workshop.latex.auxDir": "%WORKSPACE_FOLDER%/build",
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ]
+        },
+        {
+            "name": "archivia-pdf",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "%WORKSPACE_FOLDER%/scripts/archivia-pdf.ps1",
+                "-Sorgente",
+                "%DOC_EXT_W32%",
+                "-SaltaFuoriClasse"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk + archivia PDF",
+            "tools": [
+                "latexmk",
+                "archivia-pdf"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "latexmk + archivia PDF"
+}
